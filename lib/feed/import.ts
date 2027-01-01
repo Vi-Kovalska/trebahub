@@ -4,6 +4,8 @@ import { XMLParser } from 'fast-xml-parser';
 const FEED_URL = process.env.OTD_FEED_URL!;
 
 export async function fetchAndParseFeed() {
+  if (!FEED_URL) throw new Error('OTD_FEED_URL is not set');
+
   const res = await fetch(FEED_URL, {
     headers: { 'Accept-Encoding': 'gzip' },
     cache: 'no-store',

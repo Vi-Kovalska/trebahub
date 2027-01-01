@@ -1,7 +1,6 @@
 'use client';
 import Link from 'next/link';
 import type { Product } from '@/types';
-import ProductImage from './ProductImage';
 import { useCart } from '@/lib/cart';
 import WishlistButton from './WishlistButton';
 
@@ -15,11 +14,15 @@ export default function ProductCard({ product }: { product: Product }) {
       </div>
 
       <Link href={`/product/${product.slug}`} className="block relative">
-        <div className="aspect-square bg-[#0A0B0E] overflow-hidden">
-          <ProductImage
-            src={product.image}
+        <div className="aspect-square bg-[#0A0B0E] overflow-hidden relative">
+          <img
+            src={product.image || '/products/placeholder.svg'}
             alt={product.name}
+            loading="lazy"
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            onError={(e) => {
+              (e.currentTarget as HTMLImageElement).src = '/products/placeholder.svg';
+            }}
           />
         </div>
         {product.isNew && (
