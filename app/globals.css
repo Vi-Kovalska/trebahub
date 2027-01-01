@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0A0B0E;
+  --color-elevated: #12141A;
+  --color-card: #161922;
+  --color-line: #252A36;
+  --color-gold-100: #F6D58E;
+  --color-gold-200: #E0B25C;
+  --color-gold-300: #B8862F;
+  --color-silver-100: #F5F7FA;
+  --color-silver-200: #C9D0DA;
+  --color-silver-300: #8B93A1;
+  --color-muted: #9AA1AE;
+  --shadow-gold: 0 0 24px rgba(224, 178, 92, 0.35), 0 0 60px rgba(224, 178, 92, 0.15);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #0A0B0E;
+  color: #EEF0F4;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+svg {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.glow-gold {
+  box-shadow: 0 0 24px rgba(224, 178, 92, 0.35), 0 0 60px rgba(224, 178, 92, 0.15);
+}
+
+.metal-text {
+  background: linear-gradient(180deg, #F5F7FA 0%, #8B93A1 55%, #F6D58E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-text {
+  background: linear-gradient(180deg, #F6D58E, #B8862F);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass-card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+  border: 1px solid #252A36;
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+}
+
+.card-hover {
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(224, 178, 92, 0.55);
+  box-shadow: 0 12px 40px rgba(224, 178, 92, 0.12);
+}
