@@ -8,18 +8,18 @@ datasource db {
 }
 
 model User {
-  id            String    @id @default(cuid())
-  email         String    @unique
+  id            String         @id @default(cuid())
+  email         String         @unique
   password      String?
   name          String
   image         String?
   emailVerified DateTime?
-  createdAt     DateTime  @default(now())
+  createdAt     DateTime       @default(now())
 
-  accounts      Account[]
-  sessions      Session[]
-  orders        Order[]
-  wishlist      WishlistItem[]
+  accounts Account[]
+  sessions Session[]
+  orders   Order[]
+  wishlist WishlistItem[]
 }
 
 model Account {
@@ -74,21 +74,21 @@ model Product {
   rating      Float?
   createdAt   DateTime @default(now())
 
-  orderItems  OrderItem[]
-  wishlist    WishlistItem[]
+  orderItems OrderItem[]
+  wishlist   WishlistItem[]
 }
 
 model Order {
-  id        String   @id @default(cuid())
-  userId    String
-  name      String
-  phone     String
-  email     String?
-  address   String
-  deliveryMethod String @default("nova-poshta")
-  total     Float
-  status    String   @default("new")
-  createdAt DateTime @default(now())
+  id             String      @id @default(cuid())
+  userId         String
+  name           String
+  phone          String
+  email          String?
+  address        String
+  deliveryMethod String      @default("nova-poshta")
+  total          Float
+  status         String      @default("new")
+  createdAt      DateTime    @default(now())
 
   user  User        @relation(fields: [userId], references: [id])
   items OrderItem[]

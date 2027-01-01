@@ -39,16 +39,25 @@ export default function UserMenu({ user }: Props) {
 
       {open && (
         <div className="absolute right-0 top-full mt-2 w-56 bg-[#161922] border border-[#252A36] rounded-xl shadow-2xl py-2 z-50">
-          <Link href="/account" onClick={() => setOpen(false)}
-            className="block px-4 py-2.5 text-sm text-[#C9D0DA] hover:bg-white/5 hover:text-[#F6D58E] transition">
+          <Link
+            href="/account"
+            onClick={() => setOpen(false)}
+            className="block px-4 py-2.5 text-sm text-[#C9D0DA] hover:bg-white/5 hover:text-[#F6D58E] transition"
+          >
             👤 Особистий кабінет
           </Link>
-          <Link href="/account/orders" onClick={() => setOpen(false)}
-            className="block px-4 py-2.5 text-sm text-[#C9D0DA] hover:bg-white/5 hover:text-[#F6D58E] transition">
+          <Link
+            href="/account/orders"
+            onClick={() => setOpen(false)}
+            className="block px-4 py-2.5 text-sm text-[#C9D0DA] hover:bg-white/5 hover:text-[#F6D58E] transition"
+          >
             📦 Мої замовлення
           </Link>
-          <Link href="/account/wishlist" onClick={() => setOpen(false)}
-            className="block px-4 py-2.5 text-sm text-[#C9D0DA] hover:bg-white/5 hover:text-[#F6D58E] transition">
+          <Link
+            href="/account/wishlist"
+            onClick={() => setOpen(false)}
+            className="block px-4 py-2.5 text-sm text-[#C9D0DA] hover:bg-white/5 hover:text-[#F6D58E] transition"
+          >
             ❤️ Обране
           </Link>
           <div className="border-t border-[#252A36] my-2" />
