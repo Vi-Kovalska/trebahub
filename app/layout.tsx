@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
-import { GoogleTagManager } from '@next/third-parties/google';
+import { GoogleAnalytics } from '@next/third-parties/google';
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -29,13 +29,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="uk" className="dark">
       <body className={`${inter.className} bg-[#0A0B0E] text-[#EEF0F4] antialiased`}>
-        <GoogleTagManager gtmId="GTM-NWZ9D38J" />
         <Providers>
           <Header />
           <main className="min-h-screen">{children}</main>
           <Footer />
           <ContactButton />
         </Providers>
+        <GoogleAnalytics gaId="G-ZH5JS4LREH" />
       </body>
     </html>
   );
