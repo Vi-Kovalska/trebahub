@@ -2,9 +2,11 @@ import { NextResponse } from 'next/server';
 import { fetchAndParseFeed } from '@/lib/feed/import';
 import { normalizeOtdItem } from '@/lib/feed/normalize';
 import { prisma } from '@/lib/prisma';
+
 export const runtime = 'nodejs';
-export const maxDuration = 3600; // 1 година для локального/довгого імпорту
-const BATCH_SIZE = 50; // Менший розмір пакета для стабільності
+export const maxDuration = 3600;
+
+const BATCH_SIZE = 50;
 
 export async function POST(request: Request) {
   if (request.headers.get('x-cron-secret') !== process.env.CRON_SECRET) {
@@ -13,14 +15,15 @@ export async function POST(request: Request) {
 
   try {
     const items = await fetchAndParseFeed();
+
     const normalized = items
       .map(normalizeOtdItem)
-      .filter((p): p is NonNullable<typeof p> => p !== null);
+      .filter((p) => p !== null) as NonNullable<ReturnType<typeof normalizeOtdItem>>[];
 
     let upserted = 0;
     let skipped = 0;
+    const errors: string[] = [];
 
-    // Обробляємо пакетами, щоб не перевантажувати з'єднання
     for (let i = 0; i < normalized.length; i += BATCH_SIZE) {
       const batch = normalized.slice(i, i + BATCH_SIZE);
 
@@ -30,43 +33,54 @@ export async function POST(request: Request) {
           continue;
         }
 
-        const slug = p.externalId.toLowerCase().replace(/[^a-z0-9]+/g, '-') || p.externalId;
+        try {
+          const slug =
+            p.externalId.toLowerCase().replace(/[^a-z0-9]+/g, '-') || p.externalId;
 
-        await prisma.product.upsert({
-          where: { id: p.externalId },
-          update: {
-            name: p.title,
-            description: p.description,
-            price: p.price,
-            oldPrice: p.oldPrice,
-            image: p.imageUrl,
-            category: p.category,
-            subcategory: p.subcategory,
-            inStock: p.inStock,
-            sku: p.sku,
-          },
-          create: {
-            id: p.externalId,
-            slug,
-            sku: p.sku,
-            name: p.title,
-            description: p.description,
-            price: p.price,
-            oldPrice: p.oldPrice,
-            image: p.imageUrl,
-            category: p.category,
-            subcategory: p.subcategory,
-            inStock: p.inStock,
-          },
-        });
-        upserted++;
+          await prisma.product.upsert({
+            where: { id: p.externalId },
+            update: {
+              name: p.title,
+              description: p.description,
+              price: p.price,
+              oldPrice: p.oldPrice,
+              image: p.imageUrl,
+              category: p.category,
+              subcategory: p.subcategory,
+              inStock: p.inStock,
+              sku: p.sku,
+            },
+            create: {
+              id: p.externalId,
+              slug,
+              sku: p.sku,
+              name: p.title,
+              description: p.description,
+              price: p.price,
+              oldPrice: p.oldPrice,
+              image: p.imageUrl,
+              category: p.category,
+              subcategory: p.subcategory,
+              inStock: p.inStock,
+            },
+          });
+          upserted++;
+        } catch (e) {
+          errors.push(`id=${p.externalId}: ${String(e)}`);
+        }
       }
 
-      // Невелика пауза між пакетами, щоб дати з'єднанню "дихати"
-      await new Promise((resolve) => setTimeout(resolve, 100));
+      await new Promise((r) => setTimeout(r, 100));
     }
 
-    return NextResponse.json({ ok: true, upserted, skipped, total: items.length });
+    return NextResponse.json({
+      ok: true,
+      total: items.length,
+      upserted,
+      skipped,
+      errorCount: errors.length,
+      errors: errors.slice(0, 10),
+    });
   } catch (err) {
     console.error('Feed sync failed:', err);
     return NextResponse.json(

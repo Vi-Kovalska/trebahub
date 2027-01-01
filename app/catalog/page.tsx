@@ -1,15 +1,11 @@
 import { Suspense } from 'react';
+import type { Metadata } from 'next';
 import Sidebar from '@/components/Sidebar';
 import ProductCard from '@/components/ProductCard';
 import CatalogToolbar from '@/components/CatalogToolbar';
 import CatalogPagination from '@/components/CatalogPagination';
 import { queryProducts } from '@/lib/products';
-
-export const metadata = {
-  title: 'Каталог товарів',
-  description: 'Електроніка, іграшки, товари для дому — всі корисні речі TREBAHUB.',
-  alternates: { canonical: '/catalog' },
-};
+import { findCategoryBySlug } from '@/lib/categories';
 
 const validSorts = ['new', 'price-asc', 'price-desc', 'name'] as const;
 type Sort = (typeof validSorts)[number];
@@ -25,6 +21,43 @@ interface Props {
     sort?: string;
     page?: string;
   }>;
+}
+
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const sp = await searchParams;
+  const baseUrl = 'https://trebahub.vercel.app';
+
+  let title = 'Каталог товарів — купити в Україні за вигідною ціною | TREBAHUB';
+  let description =
+    'Великий вибір товарів у каталозі TREBAHUB. Актуальні ціни, перевірена якість та швидка доставка Новою Поштою.';
+
+  if (sp.category) {
+    const cat = findCategoryBySlug(sp.category);
+    if (cat) {
+      title = `${cat.name} — купити в Україні за вигідною ціною | TREBAHUB`;
+      description = `Великий вибір товарів у категорії «${cat.name}». Актуальні ціни, перевірена якість та швидка доставка Новою Поштою.`;
+    }
+  }
+
+  const canonical = sp.category
+    ? sp.subcategory
+      ? `${baseUrl}/catalog?category=${sp.category}&subcategory=${sp.subcategory}`
+      : `${baseUrl}/catalog?category=${sp.category}`
+    : `${baseUrl}/catalog`;
+
+  return {
+    title,
+    description,
+    alternates: { canonical },
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      type: 'website',
+      locale: 'uk_UA',
+      siteName: 'TREBAHUB',
+    },
+  };
 }
 
 export default async function CatalogPage({ searchParams }: Props) {

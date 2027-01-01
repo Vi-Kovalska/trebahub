@@ -1,47 +1,25 @@
 'use client';
-import { useState, useEffect } from 'react';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
+import { useWishlist } from './WishlistProvider';
 
 export default function WishlistButton({ productId }: { productId: string }) {
   const { data: session } = useSession();
   const router = useRouter();
-  const [added, setAdded] = useState(false);
-  const [loading, setLoading] = useState(false);
-
-  useEffect(() => {
-    if (!session?.user) return;
-    fetch('/api/wishlist')
-      .then((r) => r.json())
-      .then((data) => {
-        const found = data.items?.some((i: any) => i.productId === productId);
-        setAdded(!!found);
-      })
-      .catch(() => {});
-  }, [session, productId]);
-
-  const toggle = async (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    if (!session?.user) {
-      router.push('/login');
-      return;
-    }
-    setLoading(true);
-    const res = await fetch('/api/wishlist', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ productId }),
-    });
-    const data = await res.json();
-    setAdded(data.added);
-    setLoading(false);
-  };
+  const { ids, toggle } = useWishlist();
+  const added = ids.has(productId);
 
   return (
     <button
-      onClick={toggle}
-      disabled={loading}
+      onClick={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!session?.user) {
+          router.push('/login');
+          return;
+        }
+        toggle(productId);
+      }}
       aria-label="Додати в обране"
       className={`p-2 rounded-full border transition ${
         added

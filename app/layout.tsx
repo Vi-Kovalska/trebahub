@@ -16,18 +16,45 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://trebahub.com'),
+  metadataBase: new URL('https://trebahub.vercel.app'),
   title: {
-    default: 'TREBAHUB — корисні покупки та подарунки',
+    default: 'TREBAHUB — інтернет-магазин електроніки, іграшок та товарів для дому',
     template: '%s | TREBAHUB',
   },
   description:
-    'TREBAHUB — електроніка, іграшки, товари для дому. Корисні речі та подарунки з доставкою по Україні.',
+    'Корисні покупки та подарунки в Україні: техніка, дитячі товари, все для дому та кухні. Швидка відправка по Україні.',
+  keywords: [
+    'TREBAHUB',
+    'електроніка',
+    'іграшки',
+    'товари для дому',
+    'подарунки',
+    'купити в Україні',
+    'інтернет-магазин',
+  ],
+  openGraph: {
+    type: 'website',
+    locale: 'uk_UA',
+    url: 'https://trebahub.vercel.app',
+    siteName: 'TREBAHUB',
+    title: 'TREBAHUB — інтернет-магазин електроніки, іграшок та товарів для дому',
+    description:
+      'Корисні покупки та подарунки в Україні: техніка, дитячі товари, все для дому та кухні.',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'TREBAHUB' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'TREBAHUB — інтернет-магазин електроніки, іграшок та товарів для дому',
+    description: 'Корисні покупки та подарунки в Україні',
+    images: ['/og-image.png'],
+  },
+  alternates: { canonical: 'https://trebahub.vercel.app' },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="uk" className="dark">
+    <html lang="uk" className="dark" suppressHydrationWarning>
       <body className={`${inter.className} bg-[#0A0B0E] text-[#EEF0F4] antialiased`}>
         <Providers>
           <Header />
