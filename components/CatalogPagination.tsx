@@ -32,8 +32,7 @@ export default function CatalogPagination({ page, totalPages }: Props) {
     const params = new URLSearchParams(searchParams.toString());
     if (target <= 1) params.delete('page');
     else params.set('page', String(target));
-    router.push(`/catalog?${params.toString()}`);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    router.push(`/catalog?${params.toString()}`, { scroll: true });
   };
 
   return (

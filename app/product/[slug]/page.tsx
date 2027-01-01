@@ -46,7 +46,6 @@ export default async function ProductPage({ params }: Props) {
 
   const baseUrl = 'https://trebahub.vercel.app';
 
-  // JSON-LD — розширений сніпет Google (ціна, наявність, бренд)
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -67,31 +66,17 @@ export default async function ProductPage({ params }: Props) {
     },
   };
 
-  // JSON-LD — хлібні крихти (Breadcrumb) для Google
   const breadcrumbLd = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Головна',
-        item: baseUrl,
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Каталог',
-        item: `${baseUrl}/catalog`,
-      },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: product.name,
-        item: `${baseUrl}/product/${slug}`,
-      },
+      { '@type': 'ListItem', position: 1, name: 'Головна', item: baseUrl },
+      { '@type': 'ListItem', position: 2, name: 'Каталог', item: `${baseUrl}/catalog` },
+      { '@type': 'ListItem', position: 3, name: product.name, item: `${baseUrl}/product/${slug}` },
     ],
   };
+
+  const imageSrc = product.image?.split(',')[0]?.trim() || '/products/placeholder.svg';
 
   return (
     <>
@@ -110,12 +95,9 @@ export default async function ProductPage({ params }: Props) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 mt-6">
           <div className="bg-[#12141A] border border-[#252A36] rounded-2xl overflow-hidden aspect-square relative">
             <img
-              src={product.image || '/products/placeholder.svg'}
+              src={imageSrc}
               alt={product.name}
               className="w-full h-full object-cover"
-              onError={(e) => {
-                (e.currentTarget as HTMLImageElement).src = '/products/placeholder.svg';
-              }}
             />
           </div>
 
@@ -131,7 +113,6 @@ export default async function ProductPage({ params }: Props) {
               {product.description}
             </p>
 
-            {/* Блок переваг магазину */}
             <div className="mt-6 bg-[#12141A] border border-[#252A36] rounded-xl p-4">
               <p className="text-sm font-bold text-[#F6D58E] mb-2">Основні переваги</p>
               <ul className="text-sm text-[#C9D0DA] space-y-1.5">

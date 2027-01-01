@@ -2,7 +2,7 @@ import { prisma } from '@/lib/prisma';
 import type { Product } from '@/types';
 
 export async function getProducts(): Promise<Product[]> {
-  const rows = await prisma.product.findMany({ orderBy: { createdAt: 'desc' } });
+  const rows = await prisma.product.findMany({ orderBy: [{ createdAt: 'desc' }, { id: 'asc' }] });
   return rows.map((r) => ({
     id: r.id,
     slug: r.slug,
@@ -83,11 +83,22 @@ export async function queryProducts(query: ProductQuery): Promise<ProductQueryRe
   }
   if (query.inStock) where.inStock = true;
 
-  let orderBy: any = { createdAt: 'desc' };
+  // Стабільне сортування: додаємо id як другий ключ,
+  // щоб товари з однаковим createdAt не мінялися місцями між сторінками
+  let orderBy: any[] = [{ createdAt: 'desc' }, { id: 'asc' }];
   switch (query.sort) {
-    case 'price-asc': orderBy = { price: 'asc' }; break;
-    case 'price-desc': orderBy = { price: 'desc' }; break;
-    case 'name': orderBy = { name: 'asc' }; break;
+    case 'price-asc':
+      orderBy = [{ price: 'asc' }, { id: 'asc' }];
+      break;
+    case 'price-desc':
+      orderBy = [{ price: 'desc' }, { id: 'asc' }];
+      break;
+    case 'name':
+      orderBy = [{ name: 'asc' }, { id: 'asc' }];
+      break;
+    case 'new':
+    default:
+      orderBy = [{ createdAt: 'desc' }, { id: 'asc' }];
   }
 
   const limit = Math.min(48, Math.max(1, query.limit ?? 12));
