@@ -9,12 +9,12 @@ export default function ProductCard({ product }: { product: Product }) {
 
   return (
     <div className="group bg-[#12141A] border border-[#252A36] rounded-2xl overflow-hidden hover:border-[#E0B25C]/60 hover:shadow-[0_0_40px_rgba(224,178,92,0.12)] transition-all duration-300 flex flex-col relative">
-      <div className="absolute top-3 right-3 z-10">
+      <div className="absolute top-2 right-2 z-10">
         <WishlistButton productId={product.id} />
       </div>
 
       <Link href={`/product/${product.slug}`} className="block relative">
-        <div className="aspect-square bg-[#0A0B0E] overflow-hidden relative">
+        <div className="aspect-square bg-[#0A0B0E] overflow-hidden">
           <img
             src={product.image || '/products/placeholder.svg'}
             alt={product.name}
@@ -25,43 +25,39 @@ export default function ProductCard({ product }: { product: Product }) {
             }}
           />
         </div>
-        {product.isNew && (
-          <span className="absolute top-3 left-3 bg-[#E0B25C] text-black text-xs font-bold px-2.5 py-1 rounded-md">
-            Новинка
+        {product.inStock && (
+          <span className="absolute top-2 left-2 bg-green-500/90 text-black text-[10px] font-bold px-2 py-0.5 rounded">
+            В наявності
           </span>
         )}
       </Link>
 
-      <div className="p-4 flex flex-col flex-1">
+      <div className="p-3 flex flex-col flex-1">
         <Link href={`/product/${product.slug}`}>
-          <h3 className="font-semibold text-white text-sm line-clamp-2 group-hover:text-[#F6D58E] transition min-h-[2.5rem]">
+          <h3 className="font-medium text-white text-xs md:text-sm line-clamp-2 group-hover:text-[#F6D58E] transition min-h-[2.2rem]">
             {product.name}
           </h3>
         </Link>
 
-        <div className="mt-2 flex items-baseline gap-2">
-          <p className="text-xl font-bold text-[#F6D58E]">{product.price} ₴</p>
+        <div className="mt-2 flex items-center justify-between">
+          <p className="text-base md:text-lg font-bold text-[#F6D58E]">{product.price} ₴</p>
+          <button
+            onClick={() =>
+              addItem({
+                id: product.id,
+                name: product.name,
+                price: product.price,
+                image: product.image,
+                quantity: 1,
+              })
+            }
+            disabled={!product.inStock}
+            aria-label="Додати в кошик"
+            className="w-9 h-9 rounded-lg bg-gradient-to-b from-[#F6D58E] to-[#E0B25C] text-black flex items-center justify-center hover:to-[#B8862F] transition disabled:opacity-40"
+          >
+            🛒
+          </button>
         </div>
-
-        <p className="text-[11px] text-[#8B93A1] mt-1">
-          {product.inStock ? 'В наявності' : 'Під замовлення'}
-        </p>
-
-        <button
-          onClick={() =>
-            addItem({
-              id: product.id,
-              name: product.name,
-              price: product.price,
-              image: product.image,
-              quantity: 1,
-            })
-          }
-          disabled={!product.inStock}
-          className="mt-4 w-full py-2.5 rounded-lg bg-gradient-to-b from-[#F6D58E] to-[#E0B25C] text-black text-sm font-bold hover:to-[#B8862F] transition disabled:opacity-40 disabled:cursor-not-allowed"
-        >
-          🛒 У кошик
-        </button>
       </div>
     </div>
   );

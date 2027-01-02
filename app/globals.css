@@ -12,12 +12,9 @@
   --color-silver-200: #C9D0DA;
   --color-silver-300: #8B93A1;
   --color-muted: #9AA1AE;
-  --shadow-gold: 0 0 24px rgba(224, 178, 92, 0.35), 0 0 60px rgba(224, 178, 92, 0.15);
 }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   background: #0A0B0E;
@@ -26,24 +23,40 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-svg {
-  display: inline-block;
-  vertical-align: middle;
-}
+svg { display: inline-block; vertical-align: middle; }
 
 .glow-gold {
   box-shadow: 0 0 24px rgba(224, 178, 92, 0.35), 0 0 60px rgba(224, 178, 92, 0.15);
 }
 
+/* Металевий блиск для TREBA */
 .metal-text {
-  background: linear-gradient(180deg, #F5F7FA 0%, #8B93A1 55%, #F6D58E 100%);
+  background: linear-gradient(
+    180deg,
+    #FFFFFF 0%,
+    #E8EDF2 18%,
+    #B8C2CE 38%,
+    #FFFFFF 50%,
+    #8B93A1 65%,
+    #D4DCE6 85%,
+    #FFFFFF 100%
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
+/* Золотий блиск для HUB */
 .gold-text {
-  background: linear-gradient(180deg, #F6D58E, #B8862F);
+  background: linear-gradient(
+    180deg,
+    #FFF3C4 0%,
+    #F6D58E 20%,
+    #E0B25C 45%,
+    #FFF0B8 55%,
+    #B8862F 75%,
+    #F6D58E 100%
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -59,7 +72,6 @@ svg {
 .card-hover {
   transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
 }
-
 .card-hover:hover {
   transform: translateY(-4px);
   border-color: rgba(224, 178, 92, 0.55);
